@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nested Checkbox Component</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 20px;
+        }
+        
+        .container {
+            width: 100%;
+            max-width: 800px;
+            background: white;
+            border-radius: 16px;
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.12);
+            overflow: hidden;
+            margin-top: 20px;
+        }
+        
+        header {
+            background: #4a6cf7;
+            color: white;
+            padding: 25px;
+            text-align: center;
+        }
+        
+        h1 {
+            font-size: 28px;
+            margin-bottom: 8px;
+        }
+        
+        .subtitle {
+            font-size: 16px;
+            opacity: 0.9;
+        }
+        
+        .content {
+            padding: 30px;
+        }
+        
+        .checkbox-container {
+            background: #f9fafc;
+            border-radius: 12px;
+            padding: 25px;
+            margin-top: 20px;
+            border: 1px solid #e6e9ef;
+        }
+        
+        .checkbox-item {
+            margin-bottom: 15px;
+            padding: 12px 15px;
+            border-radius: 8px;
+            transition: background-color 0.2s;
+        }
+        
+        .checkbox-item:hover {
+            background-color: #f0f4ff;
+        }
+        
+        .checkbox-item label {
+            display: flex;
+            align-items: center;
+            cursor: pointer;
+            font-weight: 500;
+            font-size: 18px;
+        }
+        
+        .checkbox-item input[type="checkbox"] {
+            margin-right: 15px;
+            cursor: pointer;
+            width: 20px;
+            height: 20px;
+        }
+        
+        .category {
+            margin-top: 20px;
+            margin-left: 35px;
+        }
+        
+        .category-title {
+            font-weight: 600;
+            color: #555;
+            margin-bottom: 10px;
+            padding-left: 8px;
+            border-left: 3px solid #4a6cf7;
+        }
+        
+        .items {
+            margin-left: 25px;
+        }
+        
+        .item {
+            margin: 10px 0;
+            padding: 8px 12px;
+            border-radius: 6px;
+        }
+        
+        .item label {
+            font-weight: 400;
+            font-size: 16px;
+        }
+        
+        .item:hover {
+            background-color: #f0f4ff;
+        }
+        
+        .select-all {
+            font-weight: 600;
+            font-size: 20px;
+            padding: 15px;
+            background-color: #e6eeff;
+            border-radius: 10px;
+            margin-bottom: 20px;
+        }
+        
+        .status {
+            margin-top: 30px;
+            padding: 20px;
+            background-color: #f8f9fa;
+            border-radius: 10px;
+            border-left: 4px solid #4a6cf7;
+        }
+        
+        .status h3 {
+            margin-bottom: 15px;
+            color: #4a6cf7;
+            display: flex;
+            align-items: center;
+        }
+        
+        .status h3 i {
+            margin-right: 10px;
+        }
+        
+        .status-item {
+            display: flex;
+            align-items: center;
+            margin: 8px 0;
+        }
+        
+        .status-item span {
+            display: inline-block;
+            width: 120px;
+            font-weight: 500;
+        }
+        
+        .status-value {
+            padding: 5px 12px;
+            border-radius: 5px;
+            background-color: #e9ecef;
+            font-weight: 500;
+        }
+        
+        .checked {
+            color: #4a6cf7;
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .container {
+                border-radius: 14px;
+            }
+            
+            header {
+                padding: 20px;
+            }
+            
+            h1 {
+                font-size: 24px;
+            }
+            
+            .content {
+                padding: 25px;
+            }
+            
+            .checkbox-container {
+                padding: 20px;
+            }
+            
+            .category {
+                margin-left: 25px;
+            }
+            
+            .select-all {
+                font-size: 18px;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            body {
+                padding: 15px;
+            }
+            
+            header {
+                padding: 18px;
+            }
+            
+            h1 {
+                font-size: 22px;
+            }
+            
+            .content {
+                padding: 20px;
+            }
+            
+            .checkbox-container {
+                padding: 18px;
+            }
+            
+            .checkbox-item {
+                padding: 10px;
+            }
+            
+            .checkbox-item label {
+                font-size: 16px;
+            }
+            
+            .category {
+                margin-left: 15px;
+            }
+            
+            .items {
+                margin-left: 15px;
+            }
+            
+            .select-all {
+                font-size: 17px;
+                padding: 12px;
+            }
+            
+            .status {
+                padding: 15px;
+            }
+            
+            .status-item {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            
+            .status-item span {
+                margin-bottom: 5px;
+                width: 100%;
+            }
+        }
+        
+        .instructions {
+            margin-top: 30px;
+            padding: 20px;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            max-width: 800px;
+            width: 100%;
+        }
+        
+        .instructions h2 {
+            color: #4a6cf7;
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #e6e9ef;
+        }
+        
+        .instructions ul {
+            padding-left: 20px;
+        }
+        
+        .instructions li {
+            margin-bottom: 10px;
+            line-height: 1.5;
+        }
+        
+        .icon {
+            margin-right: 8px;
+            color: #4a6cf7;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Nested Checkbox Component</h1>
+            <div class="subtitle">Responsive design with proper checkbox functionality</div>
+        </header>
+        
+        <div class="content">
+            <div class="checkbox-container">
+                <div class="checkbox-item select-all">
+                    <label>
+                        <input type="checkbox" id="selectAll">
+                        Select All
+                    </label>
+                </div>
+                
+                <div class="checkbox-item">
+                    <label>
+                        <input type="checkbox" class="category-checkbox" data-category="fruits">
+                        Fruits
+                    </label>
+                    
+                    <div class="category">
+                        <div class="category-title">Fruits Selection</div>
+                        <div class="items">
+                            <div class="item">
+                                <label><input type="checkbox" class="fruit item-checkbox" value="apple"> Apple</label>
+                            </div>
+                            <div class="item">
+                                <label><input type="checkbox" class="fruit item-checkbox" value="banana"> Banana</label>
+                            </div>
+                            <div class="item">
+                                <label><input type="checkbox" class="fruit item-checkbox" value="orange"> Orange</label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="checkbox-item">
+                    <label>
+                        <input type="checkbox" class="category-checkbox" data-category="vegetables">
+                        Vegetables
+                    </label>
+                    
+                    <div class="category">
+                        <div class="category-title">Vegetables Selection</div>
+                        <div class="items">
+                            <div class="item">
+                                <label><input type="checkbox" class="vegetable item-checkbox" value="carrot"> Carrot</label>
+                            </div>
+                            <div class="item">
+                                <label><input type="checkbox" class="vegetable item-checkbox" value="broccoli"> Broccoli</label>
+                            </div>
+                            <div class="item">
+                                <label><input type="checkbox" class="vegetable item-checkbox" value="potato"> Potato</label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="status">
+                <h3><i class="fas fa-info-circle"></i> Selection Status</h3>
+                <div class="status-item">
+                    <span>Select All:</span>
+                    <div class="status-value" id="selectAllStatus">Unchecked</div>
+                </div>
+                <div class="status-item">
+                    <span>Fruits:</span>
+                    <div class="status-value" id="fruitsStatus">Unchecked</div>
+                </div>
+                <div class="status-item">
+                    <span>Vegetables:</span>
+                    <div class="status-value" id="vegetablesStatus">Unchecked</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="instructions">
+        <h2><i class="fas fa-check-circle icon"></i>How It Works</h2>
+        <ul>
+            <li><strong>Select All</strong>: Checks all categories and items</li>
+            <li><strong>Fruits/Vegetables category</strong>: Checks all items in that category</li>
+            <li><strong>Individual items</strong>: Selecting all items in a category will automatically check the category checkbox</li>
+            <li><strong>Responsive Design</strong>: Adapts to desktop, tablet, and mobile screens</li>
+        </ul>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const selectAll = document.getElementById('selectAll');
+            const categoryCheckboxes = document.querySelectorAll('.category-checkbox');
+            const fruitCheckboxes = document.querySelectorAll('.fruit');
+            const vegetableCheckboxes = document.querySelectorAll('.vegetable');
+            const allCheckboxes = document.querySelectorAll('input[type="checkbox"]');
+            
+            // Status elements
+            const selectAllStatus = document.getElementById('selectAllStatus');
+            const fruitsStatus = document.getElementById('fruitsStatus');
+            const vegetablesStatus = document.getElementById('vegetablesStatus');
+            
+            // Update status display
+            function updateStatus() {
+                selectAllStatus.textContent = selectAll.checked ? 'Checked' : 'Unchecked';
+                selectAllStatus.classList.toggle('checked', selectAll.checked);
+                
+                fruitsStatus.textContent = document.querySelector('.category-checkbox[data-category="fruits"]').checked ? 'Checked' : 'Unchecked';
+                fruitsStatus.classList.toggle('checked', document.querySelector('.category-checkbox[data-category="fruits"]').checked);
+                
+                vegetablesStatus.textContent = document.querySelector('.category-checkbox[data-category="vegetables"]').checked ? 'Checked' : 'Unchecked';
+                vegetablesStatus.classList.toggle('checked', document.querySelector('.category-checkbox[data-category="vegetables"]').checked);
+            }
+            
+            // Select All functionality
+            selectAll.addEventListener('change', function() {
+                const isChecked = this.checked;
+                
+                // Check or uncheck all checkboxes
+                allCheckboxes.forEach(checkbox => {
+                    checkbox.checked = isChecked;
+                });
+                
+                updateStatus();
+            });
+            
+            // Category checkbox functionality
+            categoryCheckboxes.forEach(categoryCheckbox => {
+                categoryCheckbox.addEventListener('change', function() {
+                    const category = this.getAttribute('data-category');
+                    const isChecked = this.checked;
+                    
+                    // Check or uncheck all items in this category
+                    if (category === 'fruits') {
+                        fruitCheckboxes.forEach(checkbox => {
+                            checkbox.checked = isChecked;
+                        });
+                    } else if (category === 'vegetables') {
+                        vegetableCheckboxes.forEach(checkbox => {
+                            checkbox.checked = isChecked;
+                        });
+                    }
+                    
+                    // Update Select All status
+                    updateSelectAllStatus();
+                    updateStatus();
+                });
+            });
+            
+            // Individual item checkbox functionality
+            fruitCheckboxes.forEach(checkbox => {
+                checkbox.addEventListener('change', function() {
+                    updateCategoryStatus('fruits');
+                    updateSelectAllStatus();
+                    updateStatus();
+                });
+            });
+            
+            vegetableCheckboxes.forEach(checkbox => {
+                checkbox.addEventListener('change', function() {
+                    updateCategoryStatus('vegetables');
+                    updateSelectAllStatus();
+                    updateStatus();
+                });
+            });
+            
+            // Update category checkbox based on individual items
+            function updateCategoryStatus(category) {
+                let allChecked = true;
+                let anyChecked = false;
+                
+                if (category === 'fruits') {
+                    fruitCheckboxes.forEach(checkbox => {
+                        if (checkbox.checked) anyChecked = true;
+                        else allChecked = false;
+                    });
+                } else if (category === 'vegetables') {
+                    vegetableCheckboxes.forEach(checkbox => {
+                        if (checkbox.checked) anyChecked = true;
+                        else allChecked = false;
+                    });
+                }
+                
+                const categoryCheckbox = document.querySelector(`.category-checkbox[data-category="${category}"]`);
+                
+                if (allChecked) {
+                    categoryCheckbox.checked = true;
+                    categoryCheckbox.indeterminate = false;
+                } else if (anyChecked) {
+                    categoryCheckbox.checked = false;
+                    categoryCheckbox.indeterminate = true;
+                } else {
+                    categoryCheckbox.checked = false;
+                    categoryCheckbox.indeterminate = false;
+                }
+            }
+            
+            // Update Select All checkbox status
+            function updateSelectAllStatus() {
+                let allChecked = true;
+                let anyChecked = false;
+                
+                allCheckboxes.forEach(checkbox => {
+                    if (checkbox !== selectAll) {
+                        if (checkbox.checked) anyChecked = true;
+                        else allChecked = false;
+                    }
+                });
+                
+                if (allChecked) {
+                    selectAll.checked = true;
+                    selectAll.indeterminate = false;
+                } else if (anyChecked) {
+                    selectAll.checked = false;
+                    selectAll.indeterminate = true;
+                } else {
+                    selectAll.checked = false;
+                    selectAll.indeterminate = false;
+                }
+            }
+            
+            // Initialize status
+            updateStatus();
+        });
+    </script>
+</body>
+</html>
